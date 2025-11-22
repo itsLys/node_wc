@@ -13,17 +13,15 @@ async function readFile(fileName) {
 	}
 }
 
-function wc(fileArr) {
-	let data;
-
+async function wc(fileArr) {
 	for (const i in fileArr) {
-		(async () => {
-			data = await readFile(fileArr[i]);
-			process.stdout.write(String(data.split('\n').length - 1) + ' ');  // new lines
-			process.stdout.write(String(data.trim().split(/\s+/).length - 1) + ' ');  // split by whitespaces
-			process.stdout.write(String(Buffer.byteLength(data, 'utf8') + ' '));  // new lines
-			process.stdout.write(fileArr[i] + '\n');  // new lines
-		})();
+		const data = await readFile(fileArr[i]);
+		if (data == false)
+			continue;
+		const lines = data (data.split('\n').length - 1);
+		const words = data.trim().split(/\s+/).length - 1;
+		const bytes = Buffer.byteLength(data, 'utf8');
+		process.stdout.write(`${lines} ${words} ${bytes} ${file}\n`);
 	}
 }
 
