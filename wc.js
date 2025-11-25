@@ -1,11 +1,22 @@
-const fs = require('fs').promises;
-const args = process.argv.slice(2);
+const	fs = require('fs');
+const { type } = require('os');
+const 	args = process.argv.slice(2);
 
-async function readFile(fileName) {
+let		totalLines = 0;
+let 	totalWords = 0;
+let 	totalBytes = 0;
+
+function resolveOpts(opt)
+{
+	if (typeof opt !== 'string')
+		return null;
+}
+
+function readFile(fileName) {
 	if (fileName == false || typeof fileName !== 'string')
 		return null;
 	try {
-		const data = await fs.readFile(fileName, 'utf8');
+		const data = fs.readFileSync(fileName, 'utf8');
 		return data;
 	} catch (err) {
 		console.error('Error:', err);
@@ -13,17 +24,19 @@ async function readFile(fileName) {
 	}
 }
 
-async function wc(fileArr) {
+function wc(fileArr) {
 	for (const i in fileArr) {
-		const data = await readFile(fileArr[i]);
+		const data = readFile(fileArr[i]);
 		if (data == false)
 			continue;
-		const lines = data (data.split('\n').length - 1);
+		const lines = data.split('\n').length - 1;
 		const words = data.trim().split(/\s+/).length - 1;
 		const bytes = Buffer.byteLength(data, 'utf8');
-		process.stdout.write(`${lines} ${words} ${bytes} ${file}\n`);
+		process.stdout.write(` ${lines} ${words} ${bytes} ${fileArr[i]}\n`);
+		totalLines += lines;
+		totalWords += words;
+		totalBytes += bytes;
 	}
 }
-
-// TODO: add total
 wc(args);
+process.stdout.write(` ${totalLines} ${totalWords} ${totalBytes} total\n`);
